@@ -1,0 +1,47 @@
+
+/* REDISEÑO VISUAL — estilos añadidos sin modificar la lógica */
+:root {
+  --ui-bg: #f3f6fc; --ui-surface: #ffffff; --ui-ink: #17233c;
+  --ui-muted: #64748b; --ui-primary: #3157d5; --ui-primary-dark: #203fae;
+  --ui-accent: #19a7a1; --ui-border: #e2e8f0;
+  --ui-shadow: 0 18px 45px rgba(28, 47, 91, .10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+  background: radial-gradient(circle at 10% 0%, #e5edff 0, transparent 32%), var(--ui-bg) !important;
+  color: var(--ui-ink) !important; line-height: 1.6;
+}
+h1,h2,h3,h4 { color: var(--ui-ink); letter-spacing: -.025em; }
+a { transition: color .2s ease; }
+button,.btn {
+  border: 0 !important; border-radius: 12px !important;
+  padding: .75rem 1.15rem !important; font-weight: 700 !important;
+  background: var(--ui-primary) !important; color: #fff !important;
+  box-shadow: 0 7px 18px rgba(49,87,213,.18);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+button:hover,.btn:hover { background: var(--ui-primary-dark) !important; transform: translateY(-2px); box-shadow: 0 11px 24px rgba(49,87,213,.24); }
+input,select,textarea {
+  border: 1px solid #d7deeb !important; border-radius: 10px !important;
+  padding: .78rem .9rem !important; background: #fff !important; color: var(--ui-ink) !important;
+  max-width: 100%;
+}
+input:focus,select:focus,textarea:focus { outline: 3px solid rgba(49,87,213,.14) !important; border-color: var(--ui-primary) !important; }
+img { max-width: 100%; }
+.card,.caja,.formulario,.header-card,.tarjeta,.contenido,.seccion {
+  border-radius: 18px; box-shadow: var(--ui-shadow);
+}
+@media (max-width: 768px) {
+  .container,.container-fluid { padding-left: 16px !important; padding-right: 16px !important; }
+  h1 { font-size: clamp(1.8rem, 7vw, 2.7rem); }
+}
+
+/* Ajustes para las maquetas educativas */
+.container-fluid { max-width: 1440px; margin-inline: auto; }
+.row { --bs-gutter-x: 1.25rem; --bs-gutter-y: 1.25rem; }
+[class*="caja"] { border-radius: 16px; box-shadow: 0 12px 28px rgba(20,35,70,.13); transition: transform .22s, filter .22s; }
+[class*="caja"]:hover { transform: translateY(-4px); filter: saturate(1.08); }
+nav,.navbar,.caja1 { box-shadow: 0 8px 24px rgba(15,23,42,.12); }
+main,section { scroll-margin-top: 24px; }
